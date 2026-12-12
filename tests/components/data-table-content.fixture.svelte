@@ -20,11 +20,13 @@
 			{ name: 'Gamma', note: 'last' },
 		],
 		noteLabel = 'Note',
+		narrow,
 		onRowClick,
 		onAction,
 	}: {
 		data?: Item[];
 		noteLabel?: string;
+		narrow?: 'stack' | 'hide';
 		onRowClick?: (row: Item) => void;
 		onAction?: (row: Item) => void;
 	} = $props();
@@ -36,7 +38,7 @@
 			accessorKey: 'note',
 			header: () => textHeader(noteLabel)(),
 			cell: mutedCell('note', { prefix: '<', suffix: '>' }),
-			meta: { class: 'text-right' },
+			meta: { class: 'text-right', narrow },
 		},
 		{ id: 'actions', header: '', cell: ({ row }) => renderSnippet(action, row.original) },
 	];

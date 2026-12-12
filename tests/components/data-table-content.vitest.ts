@@ -108,6 +108,32 @@ test('hiding columns keeps headers, cells and the empty span aligned', () => {
 	expect(rows()[0]!.cells[0]!.colSpan).toBe(3);
 });
 
+test('a stacked column repeats its cell under the first data column and leaves the grid when narrow', () => {
+	render({ narrow: 'stack' });
+	const stack = () => rows()[1]!.cells[1]!.querySelector('[data-slot="table-cell-stack"]');
+	expect(document.body.querySelector('.\\@container')).not.toBeNull();
+	expect(stack()!.textContent).toBe('<first>');
+	expect(stack()!.querySelector('[data-empty]')).toBeNull();
+	expect(rows()[0]!.cells[1]!.querySelector('[data-slot="table-cell-stack"] > span')!.matches(':has([data-empty])')).toBe(true);
+	expect(stack()!.classList.contains('@2xl:hidden')).toBe(true);
+	expect(rows()[1]!.cells[2]!.classList.contains('@max-2xl:hidden')).toBe(true);
+	expect(document.body.querySelectorAll('th')[2]!.classList.contains('@max-2xl:hidden')).toBe(true);
+	expect(rows()[1]!.cells[0]!.querySelector('[data-slot="table-cell-stack"]')).toBeNull();
+	click(button('Hide note'));
+	expect(stack()).toBeNull();
+	expect(document.body.querySelector('.\\@container')).toBeNull();
+});
+
+test('a hidden-when-narrow column is not stacked, and a table without narrow columns is not a container', () => {
+	render({ narrow: 'hide' });
+	expect(rows()[1]!.cells[2]!.classList.contains('@max-2xl:hidden')).toBe(true);
+	expect(document.body.querySelector('[data-slot="table-cell-stack"]')).toBeNull();
+	document.body.innerHTML = '';
+	render();
+	expect(document.body.querySelector('.\\@container')).toBeNull();
+	expect(document.body.querySelector('[data-slot="table-cell-stack"]')).toBeNull();
+});
+
 test('row navigation ignores selection and cell actions', () => {
 	const onRowClick = vi.fn();
 	const onAction = vi.fn();

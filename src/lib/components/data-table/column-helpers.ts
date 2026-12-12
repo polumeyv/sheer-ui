@@ -56,7 +56,7 @@ export function textCell<T>(key: keyof T | ((row: T) => string | number | null |
 }
 
 /**
- * Creates a muted text cell renderer
+ * Creates a muted text cell renderer. A missing value shows a dash in its own column and nothing in a narrow stack.
  */
 export function mutedCell<T>(
 	key: keyof T | ((row: T) => string | number | null | undefined),
@@ -67,6 +67,7 @@ export function mutedCell<T>(
 		return renderSnippet(text, {
 			value: value == null ? '-' : `${options?.prefix ?? ''}${value}${options?.suffix ?? ''}`,
 			class: 'text-muted-foreground',
+			empty: value == null,
 		});
 	};
 }

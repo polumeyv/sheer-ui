@@ -13,7 +13,14 @@ export interface ColumnDef<TData, TValue = unknown> {
 	filterFn?: FilterFn<TData>;
 	enableSorting?: boolean;
 	enableHiding?: boolean;
-	meta?: { class?: string };
+	meta?: {
+		class?: string;
+		/**
+		 * In a `DataTableContent` narrower than 42rem the column leaves the grid: `stack` moves its cell
+		 * under the first column that has an accessor and no `narrow`, `hide` drops it.
+		 */
+		narrow?: 'stack' | 'hide';
+	};
 }
 
 export type ColumnSort = { id: string; desc: boolean };
