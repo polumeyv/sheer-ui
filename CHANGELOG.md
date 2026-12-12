@@ -1,5 +1,15 @@
 # sheer-ui
 
+## 0.7.0
+
+### Minor Changes
+
+- [#127](https://github.com/polumeyv/sheer-ui/pull/127) [`89a2fcf`](https://github.com/polumeyv/sheer-ui/commit/89a2fcf29104c0d41838773c9bc2180e5047a0e6) Thanks [@Nic-Polumeyv](https://github.com/Nic-Polumeyv)! - feat: a `DataTableContent` narrower than 42rem stacks the cells of columns marked `meta.narrow: 'stack'` under the first data column and drops columns marked `'hide'`, instead of scrolling sideways.
+
+### Patch Changes
+
+- [#127](https://github.com/polumeyv/sheer-ui/pull/127) [`89a2fcf`](https://github.com/polumeyv/sheer-ui/commit/89a2fcf29104c0d41838773c9bc2180e5047a0e6) Thanks [@Nic-Polumeyv](https://github.com/Nic-Polumeyv)! - fix: a sortable `DataTableContent` header label lines up with the cells of its column.
+
 ## 0.6.0
 
 ### Minor Changes
